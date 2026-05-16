@@ -7,8 +7,6 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif;background:#0a0a14;color:#e8e8f0;min-height:100vh}
-
-/* HEADER */
 .hdr{background:linear-gradient(160deg,#0d0d22,#1a0a2e);padding:20px 24px;border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .hdr-title{font-size:20px;font-weight:700;background:linear-gradient(135deg,#fff,#c4b5fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;white-space:nowrap}
 .hdr-meta{font-size:12px;color:rgba(255,255,255,.4);margin-top:2px}
@@ -17,31 +15,25 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif;background:
 .stat-chip span{color:#fff;font-weight:600;margin-right:4px}
 .btn-all{background:rgba(120,100,255,.15);border:1px solid rgba(120,100,255,.3);border-radius:20px;padding:5px 14px;font-size:12px;color:#a590ff;cursor:pointer;white-space:nowrap}
 .btn-all:hover{background:rgba(120,100,255,.25)}
-
-/* LAYOUT */
-.layout{display:grid;grid-template-columns:340px 1fr;min-height:calc(100vh - 70px)}
+.layout{display:grid;grid-template-columns:360px 1fr;min-height:calc(100vh - 70px)}
 @media(max-width:768px){.layout{grid-template-columns:1fr}}
-
-/* SIDEBAR — venue cards */
 .sidebar{border-right:1px solid rgba(255,255,255,.07);padding:16px;overflow-y:auto;background:#0d0d1a}
-.sidebar-label{font-size:10px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.2);margin-bottom:12px;padding:0 2px}
-
-.vcard{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.02);margin-bottom:6px;cursor:pointer;transition:all .18s;user-select:none}
+.cluster-group{margin-bottom:14px}
+.cluster-header{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.18);padding:4px 4px 6px;border-bottom:1px solid rgba(255,255,255,.05);margin-bottom:6px}
+.vcard{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.02);margin-bottom:5px;cursor:pointer;transition:all .15s;user-select:none}
 .vcard:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.15)}
 .vcard.selected{border-color:rgba(100,220,130,.3);background:rgba(60,180,100,.06)}
-.vcard.deselected{opacity:.4}
-
-.vcard-toggle{width:18px;height:18px;border-radius:5px;border:1.5px solid rgba(255,255,255,.2);flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:all .18s}
+.vcard.deselected{opacity:.38}
+.vcard-toggle{width:17px;height:17px;border-radius:4px;border:1.5px solid rgba(255,255,255,.2);flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:all .15s}
 .vcard.selected .vcard-toggle{background:#3dbb6e;border-color:#3dbb6e}
-.vcard-check{display:none;color:#fff;font-size:11px;font-weight:700}
+.vcard-check{display:none;color:#fff;font-size:10px;font-weight:700}
 .vcard.selected .vcard-check{display:block}
-
 .vcard-info{flex:1;min-width:0}
-.vcard-name{font-size:13px;font-weight:600;color:#f0f0ff;line-height:1.3}
-.vcard-addr{font-size:11px;color:rgba(255,255,255,.35);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.vcard-footer{display:flex;align-items:center;gap:6px;margin-top:5px;flex-wrap:wrap}
-.vcard-hours{font-size:11px;font-weight:600;color:rgba(255,255,255,.5);font-variant-numeric:tabular-nums}
-.badge{font-size:9px;font-weight:700;letter-spacing:.5px;padding:2px 6px;border-radius:3px}
+.vcard-name{font-size:12.5px;font-weight:600;color:#f0f0ff;line-height:1.3}
+.vcard-addr{font-size:11px;color:rgba(255,255,255,.32);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vcard-footer{display:flex;align-items:center;gap:5px;margin-top:4px;flex-wrap:wrap}
+.vcard-hours{font-size:10.5px;font-weight:600;color:rgba(255,255,255,.45);font-variant-numeric:tabular-nums}
+.badge{font-size:9px;font-weight:700;letter-spacing:.4px;padding:2px 5px;border-radius:3px}
 .badge-deadline{background:rgba(255,80,60,.15);color:#ff5040;border:1px solid rgba(255,80,60,.25)}
 .badge-fixed{background:rgba(160,80,255,.15);color:#b47fff;border:1px solid rgba(160,80,255,.25)}
 .badge-d{font-size:9px;padding:2px 7px;border-radius:10px;font-weight:600}
@@ -49,42 +41,33 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif;background:
 .bd-mokotow{background:rgba(255,130,100,.1);color:#ff8264}
 .bd-praga{background:rgba(80,220,180,.1);color:#50dca4}
 .bd-bemowo{background:rgba(255,200,50,.1);color:#ffc832}
-
-/* PLAN PANEL */
+.bd-oldtown{background:rgba(220,170,80,.1);color:#dca850}
+.bd-zoliborz{background:rgba(160,220,100,.1);color:#a0dc64}
+.bd-ochota{background:rgba(200,120,255,.1);color:#c878ff}
+.bd-wola{background:rgba(150,200,255,.1);color:#96c8ff}
 .panel{padding:20px 24px;overflow-y:auto}
 .panel-label{font-size:10px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:rgba(120,111,255,.7);margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid rgba(120,111,255,.15)}
-
-.empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:300px;color:rgba(255,255,255,.2);text-align:center;gap:8px}
-.empty-state-icon{font-size:40px;opacity:.3}
-.empty-state-text{font-size:14px}
-
-/* TIMELINE */
-.tl{display:flex;flex-direction:column;gap:0}
-
-.tl-transport{display:flex;align-items:center;gap:8px;padding:6px 0 6px 28px}
-.tl-transport-line{width:1px;height:20px;background:rgba(255,255,255,.08);margin-left:11px;flex-shrink:0}
+.tl{display:flex;flex-direction:column}
+.tl-transport{display:flex;align-items:center;gap:8px;padding:4px 0 4px 30px}
 .tl-transport-chip{font-size:11px;padding:3px 10px;border-radius:20px;font-weight:500}
 .tc-walk{background:rgba(80,220,150,.08);color:#50dc96;border:1px solid rgba(80,220,150,.2)}
 .tc-transit{background:rgba(100,180,255,.08);color:#6ab4ff;border:1px solid rgba(100,180,255,.2)}
 .tc-taxi{background:rgba(255,200,50,.08);color:#ffc832;border:1px solid rgba(255,200,50,.2)}
 .tc-taxi.urgent{background:rgba(255,100,80,.1);color:#ff6450;border-color:rgba(255,100,80,.3);font-weight:700}
-
 .tl-row{display:flex;gap:0}
 .tl-time-col{width:52px;flex-shrink:0;text-align:right;padding-right:10px;padding-top:15px}
-.tl-time{font-size:12px;font-weight:700;color:rgba(255,255,255,.4);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tl-time{font-size:12px;font-weight:700;color:rgba(255,255,255,.4);font-variant-numeric:tabular-nums}
 .tl-dot-col{width:22px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;padding-top:18px}
 .tl-dot{width:10px;height:10px;border-radius:50%;border:2px solid;flex-shrink:0}
 .tl-line{width:2px;flex:1;min-height:16px;background:rgba(255,255,255,.07);margin-top:4px}
-.tl-content{flex:1;margin-left:12px;padding-bottom:8px}
-
-.tl-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:12px 14px;margin-top:4px}
+.tl-content{flex:1;margin-left:12px;padding-bottom:6px}
+.tl-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:11px 14px;margin-top:4px}
 .tl-card.fixed{border-color:rgba(160,80,255,.25);background:rgba(160,80,255,.05)}
-.tl-card.warn-missed{border-color:rgba(255,80,60,.3);background:rgba(255,80,60,.05);opacity:.7}
+.tl-card.warn-missed{border-color:rgba(255,80,60,.3);background:rgba(255,80,60,.05);opacity:.65}
 .tl-card.warn-tight{border-color:rgba(255,160,50,.25);background:rgba(255,160,50,.04)}
-
-.tl-card-name{font-size:14px;font-weight:600;color:#f5f5ff}
+.tl-card-name{font-size:13.5px;font-weight:600;color:#f5f5ff}
 .tl-card-addr{font-size:11px;color:rgba(255,255,255,.35);margin-top:2px}
-.tl-card-tags{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}
+.tl-card-tags{display:flex;align-items:center;gap:5px;margin-top:7px;flex-wrap:wrap}
 .tag{font-size:10px;padding:2px 8px;border-radius:10px;font-weight:600}
 .tag-dur{background:rgba(255,255,255,.06);color:rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.1)}
 .tag-close{background:rgba(255,200,50,.08);color:#ffc832;border:1px solid rgba(255,200,50,.2)}
@@ -92,317 +75,290 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif;background:
 .tag-missed{background:rgba(255,80,60,.12);color:#ff5040;border:1px solid rgba(255,80,60,.25)}
 .tag-tight{background:rgba(255,160,50,.1);color:#ffa032;border:1px solid rgba(255,160,50,.2)}
 .tag-ok{background:rgba(80,220,130,.08);color:#50dc82;border:1px solid rgba(80,220,130,.15)}
-.gap-note{font-size:11px;color:rgba(255,255,255,.25);margin-top:6px;font-style:italic}
-
-/* Dot colors by cluster */
+.gap-note{font-size:11px;color:rgba(255,255,255,.25);margin-top:5px;font-style:italic}
 .dot-bemowo{border-color:#ffc832;background:rgba(255,200,50,.2)}
 .dot-praga{border-color:#50dca4;background:rgba(80,220,180,.2)}
+.dot-zoliborz{border-color:#a0dc64;background:rgba(160,220,100,.2)}
 .dot-riverside{border-color:#6ab4ff;background:rgba(100,180,255,.2)}
-.dot-royalway{border-color:#6ab4ff;background:rgba(100,180,255,.2)}
+.dot-oldtown{border-color:#dca850;background:rgba(220,170,80,.2)}
+.dot-royalway{border-color:#6ab4ff;background:rgba(100,180,255,.15)}
 .dot-centrum{border-color:#b47fff;background:rgba(160,80,255,.2)}
+.dot-ochota{border-color:#c878ff;background:rgba(200,120,255,.2)}
 .dot-mokotow{border-color:#ff8264;background:rgba(255,130,100,.2)}
-
-/* SUMMARY */
-.summary{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:12px 16px;margin-top:20px;display:flex;gap:16px;flex-wrap:wrap}
+.summary{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:12px 16px;margin-top:16px;display:flex;gap:16px;flex-wrap:wrap}
 .sum-item{font-size:12px;color:rgba(255,255,255,.4)}
 .sum-item strong{color:rgba(255,255,255,.8);display:block;font-size:14px;margin-bottom:2px}
-
-.no-plan{font-size:13px;color:rgba(255,255,255,.35);text-align:center;padding:40px 0}
-
+.no-plan{font-size:13px;color:rgba(255,255,255,.3);text-align:center;padding:50px 0}
 </style>
 </head>
 <body>
-
 <div class="hdr">
   <div>
     <div class="hdr-title">Noc Muzeów 2026</div>
-    <div class="hdr-meta">Warszawa · Piątek, 16 maja · Plan interaktywny</div>
+    <div class="hdr-meta">Warszawa · Piątek, 16 maja · 24 miejsca</div>
   </div>
   <div class="hdr-stats">
-    <div class="stat-chip"><span id="s-count">12</span>miejsc wybranych</div>
-    <div class="stat-chip">Koniec: <span id="s-end">~01:00</span></div>
-    <button class="btn-all" id="btn-toggle-all">Odznacz wszystkie</button>
+    <div class="stat-chip"><span id="s-count">0</span> wybranych</div>
+    <div class="stat-chip">Koniec: <span id="s-end">—</span></div>
+    <button class="btn-all" id="btn-toggle-all">Zaznacz wszystkie</button>
   </div>
 </div>
-
 <div class="layout">
-  <div class="sidebar">
-    <div class="sidebar-label">Wybierz miejsca</div>
-    <div id="venue-list"></div>
-  </div>
+  <div class="sidebar"><div id="venue-list"></div></div>
   <div class="panel">
     <div class="panel-label">Plan zwiedzania</div>
     <div id="timeline"></div>
   </div>
 </div>
-
 <script>
-// ===== DATA =====
 const VENUES = [
-  { id:1,  name:'Aeroklub Warszawski',             addr:'ul. Księżycowa 1',                    district:'Bemowo',       cluster:'bemowo',    open:960,  close:1320, dur:45 },
-  { id:2,  name:'ASP — Wydział Wzornictwa',         addr:'ul. Myśliwiecka 8',                   district:'Śródmieście',  cluster:'royalway',  open:1020, close:1320, dur:25 },
-  { id:3,  name:'ASP — Konserwacja',                addr:'Wybrzeże Kościuszkowskie 37/39',       district:'Śródmieście',  cluster:'riverside', open:1080, close:1260, dur:35, deadline:'21:00' },
-  { id:4,  name:'ASP — Krakowskie Przedmieście',    addr:'ul. Krakowskie Przedmieście 5',        district:'Śródmieście',  cluster:'riverside', open:1080, close:1440, dur:30 },
-  { id:5,  name:'Kancelaria Premiera (KPRM)',        addr:'Al. Ujazdowskie 1/3',                 district:'Śródmieście',  cluster:'royalway',  open:1080, close:1500, dur:30 },
-  { id:6,  name:'Tramwaje Warszawskie — Festiwal',  addr:'ul. Kawęczyńska 16',                  district:'Praga-Północ', cluster:'praga',     open:1080, close:1440, dur:45 },
-  { id:7,  name:'BUW — Biblioteka Królewska',       addr:'ul. Dobra 56/66',                     district:'Śródmieście',  cluster:'riverside', open:1140, close:1500, dur:35 },
-  { id:8,  name:'Polskie Radio — Wiek Radia',       addr:'al. Niepodległości 77/85',             district:'Mokotów',      cluster:'mokotow',   open:1140, close:1440, dur:20 },
-  { id:9,  name:'MSN — Muzeum Sztuki Nowoczesnej',  addr:'ul. Marszałkowska 103',               district:'Śródmieście',  cluster:'centrum',   open:1200, close:1440, dur:30 },
-  { id:10, name:'Wielkie Serca — Park Fontann',     addr:'Skwer 1 Dywizji Pancernej WP',        district:'Śródmieście',  cluster:'riverside', open:1290, close:1320, dur:30, fixed:true },
-  { id:11, name:'Muzeum Żołnierzy Wyklętych',       addr:'ul. Rakowiecka 37',                   district:'Mokotów',      cluster:'mokotow',   open:1080, close:1500, dur:45 },
-  { id:12, name:'Filharmonia Narodowa',              addr:'ul. Jasna 5, wej. od Sienkiewicza',  district:'Śródmieście',  cluster:'centrum',   open:1320, close:1410, dur:90, fixed:true },
+  // BEMOWO
+  { id:1,  name:'Aeroklub Warszawski',                      addr:'ul. Księżycowa 1',                     district:'Bemowo',       cluster:'bemowo',    open:960,  close:1320, dur:45 },
+  // PRAGA-PÓŁNOC
+  { id:6,  name:'Tramwaje Warszawskie — Festiwal 160 lat',  addr:'ul. Kawęczyńska 16',                   district:'Praga-Północ', cluster:'praga',     open:1080, close:1440, dur:45 },
+  { id:14, name:'Jubileusz w zabytkowym kanale (MPWiK)',    addr:'ul. Jagiellońska / Ratuszowa',          district:'Praga-Północ', cluster:'praga',     open:1020, close:1320, dur:35 },
+  { id:18, name:'Kontrolowany kicz — Klitka Atelier',      addr:'ul. Stalowa 18',                        district:'Praga-Północ', cluster:'praga',     open:1080, close:1560, dur:35 },
+  // ŻOLIBORZ
+  { id:15, name:'Kamień-Papier-Nożyce — Burakowska',       addr:'ul. Burakowska 5/7',                    district:'Żoliborz',     cluster:'zoliborz',  open:960,  close:1290, dur:30 },
+  // STARE MIASTO
+  { id:13, name:'Barbakan nocą',                            addr:'ul. Nowomiejska 15/17',                 district:'Stare Miasto', cluster:'oldtown',   open:1080, close:1440, dur:30 },
+  { id:19, name:'Kościół Akademicki Św. Anny',             addr:'ul. Krakowskie Przedmieście 68',        district:'Stare Miasto', cluster:'oldtown',   open:1170, close:1440, dur:25 },
+  { id:20, name:'Cech Złotników — zawody artystyczne',     addr:'ul. Piekarska 20',                      district:'Stare Miasto', cluster:'oldtown',   open:1080, close:1500, dur:30 },
+  { id:21, name:'Muzeum Literatury im. A. Mickiewicza',    addr:'Rynek Starego Miasta 20',               district:'Stare Miasto', cluster:'oldtown',   open:1140, close:1410, dur:30 },
+  { id:23, name:'Muzeum Archidiecezji Warszawskiej',       addr:'ul. Dziekania 1',                       district:'Stare Miasto', cluster:'oldtown',   open:1170, close:1410, dur:25 },
+  // RIVERSIDE / POWIŚLE
+  { id:3,  name:'ASP — Konserwacja',                       addr:'Wybrzeże Kościuszkowskie 37/39',        district:'Śródmieście',  cluster:'riverside', open:1080, close:1260, dur:35 },
+  { id:4,  name:'ASP — Krakowskie Przedmieście',           addr:'ul. Krakowskie Przedmieście 5',         district:'Śródmieście',  cluster:'riverside', open:1080, close:1440, dur:30 },
+  { id:7,  name:'BUW — Biblioteka Królewska',              addr:'ul. Dobra 56/66',                       district:'Śródmieście',  cluster:'riverside', open:1140, close:1500, dur:35 },
+  { id:10, name:'Wielkie Serca — Park Fontann',            addr:'Skwer 1 Dywizji Pancernej WP',         district:'Śródmieście',  cluster:'riverside', open:1290, close:1320, dur:30, fixed:true },
+  // ROYAL WAY / ŁAZIENKI
+  { id:17, name:'Kamień-Papier-Nożyce — PAN Muzeum Ziemi', addr:'al. Na Skarpie 20/26–27',             district:'Śródmieście',  cluster:'royalway',  open:960,  close:1290, dur:30 },
+  { id:2,  name:'ASP — Wydział Wzornictwa',                addr:'ul. Myśliwiecka 8',                     district:'Śródmieście',  cluster:'royalway',  open:1020, close:1320, dur:25 },
+  { id:5,  name:'Kancelaria Premiera (KPRM)',              addr:'Al. Ujazdowskie 1/3',                   district:'Śródmieście',  cluster:'royalway',  open:1080, close:1500, dur:30 },
+  // CENTRUM / WOLA
+  { id:24, name:'Kamienica Krongolda (AFI Home)',          addr:'ul. Złota 83',                          district:'Wola',         cluster:'centrum',   open:1020, close:1350, dur:30 },
+  { id:9,  name:'MSN — Muzeum Sztuki Nowoczesnej',         addr:'ul. Marszałkowska 103',                 district:'Śródmieście',  cluster:'centrum',   open:1200, close:1440, dur:30 },
+  { id:12, name:'Filharmonia Narodowa',                    addr:'ul. Jasna 5, wej. od Sienkiewicza',    district:'Śródmieście',  cluster:'centrum',   open:1320, close:1410, dur:90, fixed:true },
+  // OCHOTA
+  { id:22, name:'Muzeum Geologiczne UW (Thugutt)',         addr:'ul. Żwirki i Wigury 93',                district:'Ochota',       cluster:'ochota',    open:1140, close:1380, dur:35 },
+  // MOKOTÓW
+  { id:16, name:'Kamień-Papier-Nożyce — Muzeum Geologiczne', addr:'ul. Rakowiecka 4 (wej. Wiśniowa)',  district:'Mokotów',      cluster:'mokotow',   open:960,  close:1290, dur:30 },
+  { id:8,  name:'Polskie Radio — Wiek Radia',              addr:'al. Niepodległości 77/85',              district:'Mokotów',      cluster:'mokotow',   open:1140, close:1440, dur:20 },
+  { id:11, name:'Muzeum Żołnierzy Wyklętych',             addr:'ul. Rakowiecka 37',                     district:'Mokotów',      cluster:'mokotow',   open:1080, close:1500, dur:45 },
 ];
 
 const TRAVEL = {
-  start:    {bemowo:20, praga:25, riverside:20, royalway:20, centrum:15, mokotow:20},
-  bemowo:   {bemowo:5,  praga:35, riverside:25, royalway:30, centrum:25, mokotow:30},
-  praga:    {bemowo:35, praga:5,  riverside:20, royalway:25, centrum:20, mokotow:30},
-  riverside:{bemowo:25, praga:20, riverside:7,  royalway:15, centrum:15, mokotow:25},
-  royalway: {bemowo:30, praga:25, riverside:15, royalway:8,  centrum:15, mokotow:20},
-  centrum:  {bemowo:25, praga:20, riverside:15, royalway:15, centrum:5,  mokotow:15},
-  mokotow:  {bemowo:30, praga:30, riverside:25, royalway:20, centrum:15, mokotow:8 },
+  start:    {bemowo:20,praga:25,zoliborz:25,oldtown:20,riverside:20,royalway:20,centrum:15,ochota:25,mokotow:20},
+  bemowo:   {bemowo:5, praga:35,zoliborz:35,oldtown:25,riverside:25,royalway:30,centrum:25,ochota:35,mokotow:30},
+  praga:    {bemowo:35,praga:5, zoliborz:25,oldtown:15,riverside:20,royalway:25,centrum:20,ochota:35,mokotow:30},
+  zoliborz: {bemowo:35,praga:25,zoliborz:5, oldtown:20,riverside:25,royalway:30,centrum:25,ochota:35,mokotow:35},
+  oldtown:  {bemowo:25,praga:15,zoliborz:20,oldtown:6, riverside:10,royalway:20,centrum:15,ochota:30,mokotow:25},
+  riverside:{bemowo:25,praga:20,zoliborz:25,oldtown:10,riverside:7, royalway:15,centrum:15,ochota:30,mokotow:25},
+  royalway: {bemowo:30,praga:25,zoliborz:30,oldtown:20,riverside:15,royalway:8, centrum:15,ochota:25,mokotow:20},
+  centrum:  {bemowo:25,praga:20,zoliborz:25,oldtown:15,riverside:15,royalway:15,centrum:5, ochota:20,mokotow:15},
+  ochota:   {bemowo:35,praga:35,zoliborz:35,oldtown:30,riverside:30,royalway:25,centrum:20,ochota:5, mokotow:20},
+  mokotow:  {bemowo:30,praga:30,zoliborz:35,oldtown:25,riverside:25,royalway:20,centrum:15,ochota:20,mokotow:8 },
 };
 
-function travelMin(from, to){ return (TRAVEL[from]||TRAVEL.start)[to]||15; }
+function travelMin(f,t){return(TRAVEL[f]||TRAVEL.start)[t]||15;}
 
 function phase(v){
-  if(v.cluster==='bemowo')   return 0;
-  if(v.cluster==='praga')    return 1;
-  if(v.id===3)               return 2; // ASP Konserwacja
-  if(v.cluster==='riverside' && !v.fixed) return 3;
+  if(v.cluster==='bemowo')  return 0;
+  if(v.cluster==='praga')   return 1;
+  if(!v.fixed&&v.close<=1290) return 2;     // closes ≤21:30 — early priority regardless of cluster
+  if(v.cluster==='oldtown') return 3;
+  if(v.cluster==='riverside'&&!v.fixed) return 3.5;
   if(v.cluster==='royalway') return 4;
-  if(v.cluster==='centrum' && !v.fixed) return 4;
-  if(v.id===10)              return 5; // Park Fontann fixed
-  if(v.id===12)              return 6; // Filharmonia fixed
-  if(v.cluster==='mokotow')  return 7;
+  if(v.cluster==='centrum'&&!v.fixed) return 4;
+  if(v.cluster==='ochota')  return 4.5;
+  if(v.id===10) return 5;   // Park Fontann fixed 21:30
+  if(v.id===12) return 6;   // Filharmonia fixed 22:00
+  if(v.cluster==='mokotow') return 7;
   return 5;
 }
 
-function getTransport(from, to, toId){
+function getTransport(from,to,toId){
   if(!from||from==='start') return null;
-  if(toId===12) return {text:'TAXI — zamów przed końcem widowiska!', type:'taxi', urgent:true};
-  if(to==='bemowo'||from==='bemowo') return {text:'Taxi ~20–25 min', type:'taxi'};
-  if(to==='praga') return {text:'Linia M (zabytkowy tramwaj) lub Metro M2 → Wileński', type:'transit'};
-  if(from==='praga') return {text:'Linia M lub Metro M2 → centrum', type:'transit'};
-  if(from==='riverside'&&to==='riverside') return {text:'Spacer ~5–7 min', type:'walk'};
-  if(from==='riverside'&&to==='royalway') return {text:'Spacer lub bus ~10–15 min', type:'walk'};
-  if(from==='royalway'&&to==='royalway') return {text:'Spacer ~5–8 min', type:'walk'};
-  if((from==='royalway'||from==='riverside')&&to==='centrum') return {text:'Tramwaj lub bus ~15 min', type:'transit'};
-  if(from==='centrum'&&to==='centrum') return {text:'Spacer ~5 min', type:'walk'};
-  if(to==='centrum') return {text:'Linia C lub tramwaj ~15 min', type:'transit'};
-  if(to==='mokotow'&&from==='centrum') return {text:'Taxi lub Linia B ~15 min', type:'taxi'};
-  if(to==='mokotow') return {text:'Taxi lub bus ~15–20 min', type:'taxi'};
-  if(from==='mokotow'&&to==='mokotow') return {text:'Spacer ~8–10 min', type:'walk'};
-  return {text:'Bus lub tramwaj ~15 min', type:'transit'};
+  if(toId===12) return {text:'TAXI — zamów przed końcem widowiska!',type:'taxi',urgent:true};
+  if(from==='bemowo'||to==='bemowo') return {text:'Taxi ~20–25 min',type:'taxi'};
+  if(to==='praga') return {text:'Linia M (zabytkowy tramwaj) lub Metro M2 → Wileński',type:'transit'};
+  if(from==='praga'&&to==='zoliborz') return {text:'Tramwaj przez centrum ~25 min',type:'transit'};
+  if(from==='praga') return {text:'Linia M lub Metro M2 → centrum',type:'transit'};
+  if(to==='zoliborz') return {text:'Tramwaj (linia 17 lub 7) ~20–25 min',type:'transit'};
+  if(from==='zoliborz') return {text:'Tramwaj w kierunku centrum ~20 min',type:'transit'};
+  if(from==='oldtown'&&to==='oldtown') return {text:'Spacer ~5 min',type:'walk'};
+  if((from==='oldtown'&&to==='riverside')||(from==='riverside'&&to==='oldtown')) return {text:'Spacer ~10 min',type:'walk'};
+  if(to==='oldtown') return {text:'Spacer lub tramwaj ~15 min',type:'walk'};
+  if(from==='riverside'&&to==='riverside') return {text:'Spacer ~5–7 min',type:'walk'};
+  if(from==='riverside'&&to==='royalway') return {text:'Spacer lub bus ~15 min',type:'walk'};
+  if(from==='royalway'&&to==='royalway') return {text:'Spacer ~5–8 min',type:'walk'};
+  if((from==='royalway'||from==='riverside'||from==='oldtown')&&to==='centrum') return {text:'Tramwaj lub bus ~15 min',type:'transit'};
+  if(from==='centrum'&&to==='centrum') return {text:'Spacer ~5 min',type:'walk'};
+  if(to==='centrum') return {text:'Linia C lub tramwaj ~15 min',type:'transit'};
+  if(to==='ochota') return {text:'Taxi lub bus ~20–25 min',type:'taxi'};
+  if(from==='ochota') return {text:'Taxi lub bus ~20 min',type:'taxi'};
+  if(to==='mokotow'&&from==='centrum') return {text:'Taxi lub Linia B ~15 min',type:'taxi'};
+  if(to==='mokotow') return {text:'Taxi lub bus ~15–20 min',type:'taxi'};
+  if(from==='mokotow'&&to==='mokotow') return {text:'Spacer ~8–10 min',type:'walk'};
+  return {text:'Bus lub tramwaj ~15 min',type:'transit'};
 }
 
-function fmt(m){
-  const h=Math.floor(m/60)%24, mm=m%60;
-  return String(h).padStart(2,'0')+':'+String(mm).padStart(2,'0');
-}
+function fmt(m){const h=Math.floor(m/60)%24,mm=m%60;return String(h).padStart(2,'0')+':'+String(mm).padStart(2,'0');}
 
 function districtClass(d){
   if(d==='Bemowo') return 'bd-bemowo';
   if(d==='Mokotów') return 'bd-mokotow';
   if(d==='Praga-Północ') return 'bd-praga';
+  if(d==='Stare Miasto') return 'bd-oldtown';
+  if(d==='Żoliborz') return 'bd-zoliborz';
+  if(d==='Ochota') return 'bd-ochota';
+  if(d==='Wola') return 'bd-wola';
   return 'bd-center';
 }
 
 function computePlan(selectedIds){
   const sel=VENUES.filter(v=>selectedIds.has(v.id));
   if(!sel.length) return [];
-
-  const sorted=[...sel].sort((a,b)=>{
-    const pd=phase(a)-phase(b);
-    return pd!==0?pd:a.open-b.open;
-  });
-
-  const plan=[];
-  let curTime=960, curCluster='start'; // start at 16:00
-
+  const sorted=[...sel].sort((a,b)=>{const pd=phase(a)-phase(b);return pd!==0?pd:a.open-b.open;});
+  const plan=[];let curTime=960,curCluster='start';
   for(const v of sorted){
     if(v.fixed){
       const tr=getTransport(curCluster,v.cluster,v.id);
-      const arrTime=curTime+travelMin(curCluster,v.cluster);
-      const gap=v.open-arrTime;
-      plan.push({v, start:v.open, end:v.open+v.dur, transport:tr, fixed:true, gap});
-      curTime=v.open+v.dur;
-      curCluster=v.cluster;
-      continue;
+      const gap=v.open-(curTime+travelMin(curCluster,v.cluster));
+      plan.push({v,start:v.open,end:v.open+v.dur,transport:tr,fixed:true,gap});
+      curTime=v.open+v.dur;curCluster=v.cluster;continue;
     }
-
     const tMin=travelMin(curCluster,v.cluster);
-    const earliest=Math.max(curTime+tMin, v.open);
+    const earliest=Math.max(curTime+tMin,v.open);
     const end=earliest+v.dur;
     const tr=getTransport(curCluster,v.cluster,v.id);
-
     let warn=null;
     if(earliest>=v.close) warn='missed';
     else if(end>v.close) warn='tight';
     else if(v.close-end<15) warn='close';
-
-    plan.push({v, start:earliest, end:warn==='missed'?earliest:end, transport:tr, warn});
-
-    if(warn!=='missed'){
-      curTime=end;
-      curCluster=v.cluster;
-    }
+    plan.push({v,start:earliest,end:warn==='missed'?earliest:end,transport:tr,warn});
+    if(warn!=='missed'){curTime=end;curCluster=v.cluster;}
   }
   return plan;
 }
 
-// ===== STATE =====
-const selected=new Set(VENUES.map(v=>v.id));
+const selected=new Set();
 
-// ===== RENDER VENUES =====
+const CLUSTER_LABELS={
+  bemowo:'Bemowo',praga:'Praga-Północ',zoliborz:'Żoliborz',
+  oldtown:'Stare Miasto',riverside:'Riverside / Powiśle',
+  royalway:'Royal Way / Łazienki',centrum:'Centrum / Wola',
+  ochota:'Ochota',mokotow:'Mokotów'
+};
+
 function renderVenues(){
   const el=document.getElementById('venue-list');
-  el.innerHTML=VENUES.map(v=>{
-    const sel=selected.has(v.id);
-    const dc=districtClass(v.district);
-    let badges='';
-    if(v.deadline) badges+=`<span class="badge badge-deadline">DEADLINE ${v.deadline}</span>`;
-    if(v.fixed) badges+=`<span class="badge badge-fixed">STAŁE OKNO</span>`;
-    return `<div class="vcard ${sel?'selected':'deselected'}" onclick="toggle(${v.id})" id="vc-${v.id}">
-      <div class="vcard-toggle"><span class="vcard-check">✓</span></div>
-      <div class="vcard-info">
-        <div class="vcard-name">${v.name}</div>
-        <div class="vcard-addr">${v.addr}</div>
-        <div class="vcard-footer">
-          <span class="vcard-hours">${fmt(v.open)}–${fmt(v.close)}</span>
-          <span class="badge-d ${dc}">${v.district}</span>
-          ${badges}
+  const clusterOrder=['bemowo','praga','zoliborz','oldtown','riverside','royalway','centrum','ochota','mokotow'];
+  let html='';
+  for(const cl of clusterOrder){
+    const group=VENUES.filter(v=>v.cluster===cl);
+    if(!group.length) continue;
+    html+=`<div class="cluster-group"><div class="cluster-header">${CLUSTER_LABELS[cl]}</div>`;
+    for(const v of group){
+      const sel=selected.has(v.id);
+      let badges='';
+      if(v.close<=1290&&!v.fixed) badges+=`<span class="badge badge-deadline">DEADLINE ${fmt(v.close)}</span>`;
+      if(v.fixed) badges+=`<span class="badge badge-fixed">STAŁE OKNO</span>`;
+      html+=`<div class="vcard ${sel?'selected':'deselected'}" onclick="toggle(${v.id})" id="vc-${v.id}">
+        <div class="vcard-toggle"><span class="vcard-check">✓</span></div>
+        <div class="vcard-info">
+          <div class="vcard-name">${v.name}</div>
+          <div class="vcard-addr">${v.addr}</div>
+          <div class="vcard-footer">
+            <span class="vcard-hours">${fmt(v.open)}–${fmt(v.close)}</span>
+            <span class="badge-d ${districtClass(v.district)}">${v.district}</span>
+            ${badges}
+          </div>
         </div>
-      </div>
-    </div>`;
-  }).join('');
+      </div>`;
+    }
+    html+='</div>';
+  }
+  el.innerHTML=html;
 }
 
-// ===== RENDER TIMELINE =====
 function renderTimeline(){
   const plan=computePlan(selected);
   const tl=document.getElementById('timeline');
-
-  if(!selected.size){
-    tl.innerHTML='<div class="no-plan">Zaznacz miejsca po lewej, żeby zobaczyć plan.</div>';
-    return;
-  }
-  if(!plan.length){
-    tl.innerHTML='<div class="no-plan">Brak wybranych miejsc.</div>';
-    return;
-  }
-
+  if(!selected.size){tl.innerHTML='<div class="no-plan">Zaznacz miejsca po lewej, żeby zobaczyć plan.</div>';return;}
+  if(!plan.length){tl.innerHTML='<div class="no-plan">Brak wybranych miejsc.</div>';return;}
   let html='<div class="tl">';
-
   plan.forEach((item,i)=>{
-    const {v,start,end,transport,fixed,warn,gap}=item;
-    const dc=`dot-${v.cluster}`;
+    const{v,start,end,transport,fixed,warn,gap}=item;
     const hasLine=i<plan.length-1;
-
-    // Transport chip between items
     if(i>0&&transport){
       const tc=`tc-${transport.type}${transport.urgent?' urgent':''}`;
-      html+=`<div class="tl-transport">
-        <div style="width:22px;display:flex;justify-content:center"><div style="width:2px;height:20px;background:rgba(255,255,255,.07)"></div></div>
-        <span class="tl-transport-chip ${tc}">${transport.text}</span>
-      </div>`;
-    } else if(i>0){
-      html+=`<div style="height:8px"></div>`;
-    }
-
-    let cardClass='tl-card';
-    if(fixed) cardClass+=' fixed';
-    if(warn==='missed') cardClass+=' warn-missed';
-    else if(warn==='tight'||warn==='close') cardClass+=' warn-tight';
-
+      html+=`<div class="tl-transport"><div style="width:22px;display:flex;justify-content:center"><div style="width:2px;height:16px;background:rgba(255,255,255,.07)"></div></div><span class="tl-transport-chip ${tc}">${transport.text}</span></div>`;
+    } else if(i>0){html+=`<div style="height:6px"></div>`;}
+    let cardClass='tl-card'+(fixed?' fixed':'')+(warn==='missed'?' warn-missed':(warn==='tight'||warn==='close')?' warn-tight':'');
     let tags='';
-    if(warn==='missed') tags+=`<span class="tag tag-missed">Niemożliwe do odwiedzenia w tym czasie</span>`;
+    if(warn==='missed') tags+=`<span class="tag tag-missed">Niemożliwe w tym czasie</span>`;
     else if(warn==='tight') tags+=`<span class="tag tag-tight">Wychodzisz po zamknięciu!</span>`;
-    else if(warn==='close') tags+=`<span class="tag tag-tight">Mniej niż 15 min buforu</span>`;
+    else if(warn==='close') tags+=`<span class="tag tag-tight">&lt;15 min buforu</span>`;
     else tags+=`<span class="tag tag-ok">OK</span>`;
     if(fixed) tags+=`<span class="tag tag-fixed">Stałe okno</span>`;
-    if(v.deadline) tags+=`<span class="tag tag-close">Deadline ${v.deadline}</span>`;
+    if(v.close<=1290&&!v.fixed) tags+=`<span class="tag tag-close">Deadline ${fmt(v.close)}</span>`;
     tags+=`<span class="tag tag-dur">~${v.dur} min</span>`;
-
     let gapNote='';
-    if(fixed && gap>0 && gap<60) gapNote=`<div class="gap-note">Dojedziesz ${gap} min przed startem — jest bufor.</div>`;
-    if(fixed && gap<0) gapNote=`<div class="gap-note" style="color:#ff6450">Uwaga: możesz się spóźnić o ${Math.abs(gap)} min!</div>`;
-
+    if(fixed&&gap>0&&gap<60) gapNote=`<div class="gap-note">Docierasz ${gap} min przed startem — jest bufor.</div>`;
+    if(fixed&&gap<0) gapNote=`<div class="gap-note" style="color:#ff6450">Możliwe spóźnienie o ${Math.abs(gap)} min.</div>`;
     html+=`<div class="tl-row">
       <div class="tl-time-col"><div class="tl-time">${fmt(start)}</div></div>
-      <div class="tl-dot-col">
-        <div class="tl-dot ${dc}"></div>
-        ${hasLine?'<div class="tl-line"></div>':''}
-      </div>
-      <div class="tl-content">
-        <div class="${cardClass}">
-          <div class="tl-card-name">${v.name}</div>
-          <div class="tl-card-addr">${v.addr} · ${v.district}</div>
-          <div class="tl-card-tags">${tags}</div>
-          ${gapNote}
-        </div>
-      </div>
+      <div class="tl-dot-col"><div class="tl-dot dot-${v.cluster}"></div>${hasLine?'<div class="tl-line"></div>':''}</div>
+      <div class="tl-content"><div class="${cardClass}">
+        <div class="tl-card-name">${v.name}</div>
+        <div class="tl-card-addr">${v.addr} · ${v.district}</div>
+        <div class="tl-card-tags">${tags}</div>${gapNote}
+      </div></div>
     </div>`;
   });
-
   html+='</div>';
-
-  // Summary
   const valid=plan.filter(p=>p.warn!=='missed');
   const lastEnd=valid.length?valid[valid.length-1].end:960;
   const missed=plan.filter(p=>p.warn==='missed');
   html+=`<div class="summary">
-    <div class="sum-item"><strong>${valid.length}</strong>miejsc w planie</div>
+    <div class="sum-item"><strong>${valid.length}</strong>w planie</div>
     ${missed.length?`<div class="sum-item"><strong style="color:#ff5040">${missed.length}</strong>niemożliwe</div>`:''}
     <div class="sum-item"><strong>${fmt(960)}</strong>start</div>
-    <div class="sum-item"><strong>${fmt(lastEnd)}</strong>szacowany koniec</div>
+    <div class="sum-item"><strong>${fmt(lastEnd)}</strong>szac. koniec</div>
   </div>`;
-
   tl.innerHTML=html;
 }
 
-// ===== RENDER HEADER STATS =====
 function renderStats(){
   document.getElementById('s-count').textContent=selected.size;
+  if(!selected.size){document.getElementById('s-end').textContent='—';return;}
   const plan=computePlan(selected);
   const valid=plan.filter(p=>p.warn!=='missed');
   const lastEnd=valid.length?valid[valid.length-1].end:960;
   document.getElementById('s-end').textContent=fmt(lastEnd);
 }
 
-// ===== TOGGLE =====
 function toggle(id){
-  if(selected.has(id)) selected.delete(id);
-  else selected.add(id);
+  if(selected.has(id)) selected.delete(id); else selected.add(id);
   const card=document.getElementById('vc-'+id);
   card.classList.toggle('selected',selected.has(id));
   card.classList.toggle('deselected',!selected.has(id));
-  const toggle=card.querySelector('.vcard-toggle');
-  const check=card.querySelector('.vcard-check');
-  // classes handled above
   update();
 }
 
 function update(){
-  renderTimeline();
-  renderStats();
-  const allSel=selected.size===VENUES.length;
-  document.getElementById('btn-toggle-all').textContent=allSel?'Odznacz wszystkie':'Zaznacz wszystkie';
+  renderTimeline();renderStats();
+  document.getElementById('btn-toggle-all').textContent=selected.size===VENUES.length?'Odznacz wszystkie':'Zaznacz wszystkie';
 }
 
 document.getElementById('btn-toggle-all').addEventListener('click',()=>{
-  if(selected.size===VENUES.length){
-    VENUES.forEach(v=>selected.delete(v.id));
-  } else {
-    VENUES.forEach(v=>selected.add(v.id));
-  }
-  renderVenues();
-  update();
+  if(selected.size===VENUES.length) VENUES.forEach(v=>selected.delete(v.id));
+  else VENUES.forEach(v=>selected.add(v.id));
+  renderVenues();update();
 });
 
-// ===== INIT =====
-renderVenues();
-update();
+renderVenues();update();
 </script>
 </body>
 </html>
